@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Marks Calculation</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #f2f2f2;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 90%;
+            margin: auto;
+            background-color: white;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+        }
+
+        th {
+            background-color: lightblue;
+        }
+
+        h2 {
+            color: navy;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Student Marks Calculation</h2>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>English</th>
+        <th>Maths</th>
+        <th>Science</th>
+        <th>Total</th>
+        <th>Percentage</th>
+        <th>Result</th>
+    </tr>
+
+    <tbody id="data"></tbody>
+</table>
+
+<h3 id="topper"></h3>
+
+<script>
+
+let students = [
+    {name: "Vedika", e: 90, m: 92, s: 93},
+    {name: "Madhura", e: 95, m: 92, s: 96},
+    {name: "sanjana", e: 40, m: 30, s: 20},
+    
+    {name: "kaveri", e: 80, m: 85, s: 88}
+];
+
+let output = "";
+let max = -1;
+let topper = "";
+
+students.forEach(student => {
+
+    let total = student.e + student.m + student.s;
+    let percentage = total / 3;
+
+    let result;
+
+    if (student.e < 35 || student.m < 35 || student.s < 35) {
+        result = "Fail";
+    }
+    else if (percentage > 75) {
+        result = "Excellent";
+    }
+    else {
+        result = "Pass";
+    }
+
+    if (total > max) {
+        max = total;
+        topper = student.name;
+    }
+
+    output += `
+        <tr>
+            <td>${student.name}</td>
+            <td>${student.e}</td>
+            <td>${student.m}</td>
+            <td>${student.s}</td>
+            <td>${total}</td>
+            <td>${percentage.toFixed(2)}%</td>
+            <td>${result}</td>
+        </tr>
+    `;
+});
+
+document.getElementById("data").innerHTML = output;
+
+document.getElementById("topper").innerHTML =
+    "Class Topper: " + topper +
+    " (Highest Marks: " + max + ")";
+
+</script>
+
+</body>
+</html>

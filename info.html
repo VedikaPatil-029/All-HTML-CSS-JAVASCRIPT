@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Information Page</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        header {
+            background-color: navy;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Flexbox Navigation */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            background-color: lightblue;
+            padding: 15px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+        }
+
+        /* Grid Layout */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .info {
+            background-color: white;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid gray;
+            border-radius: 8px;
+        }
+
+        h2 {
+            color: navy;
+        }
+
+        footer {
+            background-color: navy;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        /* Media Query */
+        @media (max-width: 600px) {
+
+            nav {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Information Page</h1>
+        <p>Welcome to Our Website</p>
+    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Education</a>
+        <a href="#">Technology</a>
+        <a href="#">Contact</a>
+    </nav>
+
+    <main class="container">
+
+        <div class="info">
+            <h2>Education</h2>
+            <p>Education helps us gain knowledge and skills.</p>
+        </div>
+
+        <div class="info">
+            <h2>Technology</h2>
+            <p>Technology makes our life easier and faster.</p>
+        </div>
+
+        <div class="info">
+            <h2>Environment</h2>
+            <p>Protecting nature is important for our future.</p>
+        </div>
+
+        <div class="info">
+            <h2>Health</h2>
+            <p>Good health is important for a happy life.</p>
+        </div>
+
+        <div class="info">
+            <h2>Sports</h2>
+            <p>Sports improve fitness and teamwork.</p>
+        </div>
+
+        <div class="info">
+            <h2>Science</h2>
+            <p>Science helps us understand the world.</p>
+        </div>
+
+    </main>
+
+
+
+</body>
+</html>

@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #e6f0ff;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: navy;
+        }
+
+        form {
+            background-color: white;
+            width: 400px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 12px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid gray;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .choice {
+            width: auto;
+        }
+
+        .choice-label {
+            display: inline;
+            font-weight: normal;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+        }
+
+        .success {
+            color: green;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        button {
+            background-color: navy;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .buttons {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Student Registration Form</h1>
+
+<form id="myForm">
+
+    <label>Full Name:</label>
+    <input type="text" id="name" placeholder="Enter your name">
+    <span class="error" id="nameError"></span>
+
+    <label>Email:</label>
+    <input type="text" id="email" placeholder="Enter your email">
+    <span class="error" id="emailError"></span>
+
+    <label>Password:</label>
+    <input type="password" id="password" placeholder="Enter password">
+    <span class="error" id="passwordError"></span>
+
+    <label>Mobile Number:</label>
+    <input type="text" id="mobile" placeholder="Enter mobile number">
+    <span class="error" id="mobileError"></span>
+
+    <label>Date of Birth:</label>
+    <input type="date" id="dob">
+    <span class="error" id="dobError"></span>
+
+    <label>Gender:</label>
+    <input class="choice" type="radio" name="gender" value="Male"> Male
+    <input class="choice" type="radio" name="gender" value="Female"> Female
+    <input class="choice" type="radio" name="gender" value="Other"> Other
+    <span class="error" id="genderError"></span>
+
+    <label>Course:</label>
+    <select id="course">
+        <option value="">Select Course</option>
+        <option>Information Technology</option>
+        <option>Computer Engineering</option>
+        <option>Mechanical Engineering</option>
+        <option>Civil Engineering</option>
+    </select>
+    <span class="error" id="courseError"></span>
+
+    <label>Hobbies:</label>
+    <input class="choice" type="checkbox" name="hobby"> Reading
+    <input class="choice" type="checkbox" name="hobby"> Sports
+    <input class="choice" type="checkbox" name="hobby"> Music
+    <span class="error" id="hobbyError"></span>
+
+    <label>Address:</label>
+    <textarea id="address" rows="3" placeholder="Enter your address"></textarea>
+    <span class="error" id="addressError"></span>
+
+    <div class="buttons">
+        <button type="submit">Register</button>
+        <button type="reset">Clear</button>
+    </div>
+
+    <p id="result" class="success"></p>
+
+</form>
+
+<script>
+
+    let name = document.getElementById("name");
+    let email = document.getElementById("email");
+    let password = document.getElementById("password");
+    let mobile = document.getElementById("mobile");
+
+    // Name Validation
+    name.addEventListener("input", function() {
+        if (!/^[A-Za-z ]+$/.test(name.value)) {
+            nameError.innerHTML = "Name should contain only letters.";
+        } else {
+            nameError.innerHTML = "";
+        }
+    });
+
+    // Email Validation
+    email.addEventListener("input", function() {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+            emailError.innerHTML = "Enter a valid email address.";
+        } else {
+            emailError.innerHTML = "";
+        }
+    });
+
+    // Password Validation
+    password.addEventListener("input", function() {
+        if (password.value.length < 8) {
+            passwordError.innerHTML = "Password must contain at least 8 characters.";
+        } else {
+            passwordError.innerHTML = "";
+        }
+    });
+
+    // Mobile Number Validation
+    mobile.addEventListener("input", function() {
+        if (!/^[0-9]{10}$/.test(mobile.value)) {
+            mobileError.innerHTML = "Mobile number must contain exactly 10 digits (0-9).";
+        } else {
+            mobileError.innerHTML = "";
+        }
+    });
+
+    // Form Submission
+    document.getElementById("myForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        let valid = true;
+
+        if (!/^[A-Za-z ]+$/.test(name.value)) {
+            nameError.innerHTML = "Enter a valid name.";
+            valid = false;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+            emailError.innerHTML = "Enter a valid email.";
+            valid = false;
+        }
+
+        if (password.value.length < 8) {
+            passwordError.innerHTML = "Password must contain at least 8 characters.";
+            valid = false;
+        }
+
+        if (!/^[0-9]{10}$/.test(mobile.value)) {
+            mobileError.innerHTML = "Enter exactly 10 digits.";
+            valid = false;
+        }
+
+        if (!document.getElementById("dob").value ||
+            document.getElementById("dob").value > new Date().toISOString().split("T")[0]) {
+            dobError.innerHTML = "Enter a valid date of birth.";
+            valid = false;
+        }
+
+        if (!document.querySelector('input[name="gender"]:checked')) {
+            genderError.innerHTML = "Please select gender.";
+            valid = false;
+        } else {
+            genderError.innerHTML = "";
+        }
+
+        if (!document.getElementById("course").value) {
+            courseError.innerHTML = "Please select a course.";
+            valid = false;
+        } else {
+            courseError.innerHTML = "";
+        }
+
+        if (document.querySelectorAll('input[name="hobby"]:checked').length === 0) {
+            hobbyError.innerHTML = "Please select at least one hobby.";
+            valid = false;
+        } else {
+            hobbyError.innerHTML = "";
+        }
+
+        if (!document.getElementById("address").value.trim()) {
+            addressError.innerHTML = "Please enter your address.";
+            valid = false;
+        } else {
+            addressError.innerHTML = "";
+        }
+
+        if (valid) {
+            document.getElementById("result").innerHTML =
+                "Registration Successful!";
+        }
+    });
+
+</script>
+
+</body>
+</html>
